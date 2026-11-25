@@ -1,0 +1,86 @@
+<resources>
+    <string name="app_name">SSO SmartSchedule</string>
+    <string name="brand_short">SSO</string>
+    <string name="brand_name">SmartSchedule</string>
+    <string name="university_name">City University of Science and Information Technology</string>
+    <string name="app_subtitle">Faculty Timetable Management System</string>
+
+    <!-- Login -->
+    <string name="login_email_hint">University email</string>
+    <string name="login_password_hint">Password</string>
+    <string name="login_button">Sign in</string>
+    <string name="login_signing_in">Signing in…</string>
+    <string name="login_error_email_required">Enter your university email</string>
+    <string name="login_error_email_invalid">Enter a valid email address</string>
+    <string name="login_error_password_required">Enter your password</string>
+    <string name="login_error_credentials">Incorrect email or password</string>
+
+    <!-- Roles / dashboard -->
+    <string name="role_admin">Administrator</string>
+    <string name="role_faculty">Faculty member</string>
+    <string name="dashboard_tagline">CUSIT • Smart faculty scheduling</string>
+    <string name="welcome_format">Welcome, %1$s</string>
+    <string name="dashboard_admin_title">Administration overview</string>
+    <string name="dashboard_faculty_title">Your academic overview</string>
+    <string name="stat_faculty">Faculty members</string>
+    <string name="stat_courses">Courses</string>
+    <string name="stat_classrooms">Classrooms</string>
+    <string name="stat_classes">Scheduled classes</string>
+    <string name="stat_my_classes">My weekly classes</string>
+    <string name="section_modules">Modules</string>
+    <string name="action_view_timetable">View timetable</string>
+    <string name="action_logout">Log out</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_timetable">Timetable</string>
+    <string name="nav_profile">Profile</string>
+    <string name="nav_logout">Log out</string>
+
+    <!-- Dialogs -->
+    <string name="dialog_ok">OK</string>
+    <string name="dialog_cancel">Cancel</string>
+    <string name="dialog_save">Save</string>
+    <string name="dialog_delete">Delete</string>
+    <string name="dialog_logout_title">Log out?</string>
+    <string name="dialog_logout_message">You will need to sign in again to continue.</string>
+    <string name="profile_title">Your profile</string>
+    <string name="profile_body_format">Name: %1$s\nEmail: %2$s\nRole: %3$s</string>
+
+    <!-- Timetable -->
+    <string name="timetable_title">Timetable</string>
+    <string name="timetable_empty">No classes scheduled yet.</string>
+    <string name="timetable_add_title">Add class</string>
+    <string name="field_course">Course</string>
+    <string name="field_faculty">Faculty</string>
+    <string name="field_classroom">Classroom</string>
+    <string name="field_day">Day</string>
+    <string name="field_section">Section (e.g. BSSE-5A)</string>
+    <string name="field_start_format">Start: %1$s</string>
+    <string name="field_end_format">End: %1$s</string>
+    <string name="error_section_required">Enter a section</string>
+    <string name="error_time_order">End time must be after start time</string>
+    <string name="error_no_resources">Add courses, faculty and classrooms first</string>
+    <string name="conflict_faculty">This faculty member already teaches at that time.</string>
+    <string name="conflict_room">This classroom is already booked at that time.</string>
+    <string name="conflict_both">Faculty and classroom are both already booked at that time.</string>
+    <string name="entry_added">Class added to the timetable.</string>
+    <string name="delete_entry_title">Delete class?</string>
+    <string name="delete_entry_message_format">Remove %1$s (%2$s) from the timetable?</string>
+    <string name="item_meta_format">%1$s  •  %2$s  •  %3$s</string>
+    <string name="item_title_format">%1$s  ·  %2$s</string>
+
+    <!-- Accessibility -->
+    <string name="cd_menu">Open navigation menu</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_add_class">Add class</string>
+
+    <string-array name="days">
+        <item>Monday</item>
+        <item>Tuesday</item>
+        <item>Wednesday</item>
+        <item>Thursday</item>
+        <item>Friday</item>
+        <item>Saturday</item>
+    </string-array>
+</resources>

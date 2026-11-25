@@ -1,0 +1,16 @@
+.gradle/
+.idea/
+build/
+*/build/
+local.properties
+*.iml
+.DS_Store
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+secrets.properties
+
+# Backup files
+*.bak
+*.backup
