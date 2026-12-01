@@ -1,16 +1,33 @@
+
+# Gradle
 .gradle/
-.idea/
 build/
 */build/
-local.properties
+
+# Android Studio
+.idea/
 *.iml
-.DS_Store
+
+# Local configuration
+local.properties
+
 # Secrets and credentials
 .env
 .env.*
 !.env.example
 secrets.properties
 
+# Android signing files
+*.jks
+*.keystore
+
 # Backup files
 *.bak
 *.backup
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Generated project structure
+project_structure.txt
