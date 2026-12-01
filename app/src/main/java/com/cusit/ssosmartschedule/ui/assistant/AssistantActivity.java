@@ -36,6 +36,8 @@ public class AssistantActivity extends AppCompatActivity {
     private List<User> cachedFaculty;
     private User currentUser;
 
+    private final OfflineAssistantEngine.AssistantContext assistantContext = new OfflineAssistantEngine.AssistantContext();
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -76,7 +78,7 @@ public class AssistantActivity extends AppCompatActivity {
 
             AppExecutors.main().execute(() -> {
                 OfflineAssistantEngine.AssistantResponse initial = OfflineAssistantEngine.processQuery(
-                        "", currentUser, cachedItems, cachedCourses, cachedRooms, cachedFaculty);
+                        "", currentUser, cachedItems, cachedCourses, cachedRooms, cachedFaculty, assistantContext);
                 addAssistantReply(initial);
             });
         });
@@ -88,7 +90,7 @@ public class AssistantActivity extends AppCompatActivity {
 
         AppExecutors.db().execute(() -> {
             OfflineAssistantEngine.AssistantResponse response = OfflineAssistantEngine.processQuery(
-                    queryText, currentUser, cachedItems, cachedCourses, cachedRooms, cachedFaculty);
+                    queryText, currentUser, cachedItems, cachedCourses, cachedRooms, cachedFaculty, assistantContext);
 
             AppExecutors.main().execute(() -> addAssistantReply(response));
         });

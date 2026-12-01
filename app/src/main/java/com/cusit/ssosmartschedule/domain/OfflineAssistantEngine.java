@@ -25,6 +25,21 @@ public final class OfflineAssistantEngine {
         }
     }
 
+    /** Context memory for multi-turn conversations. */
+    public static final class AssistantContext {
+        public int lastMentionedDay = -1; // 1=Mon..6=Sat
+        public String lastMentionedFacultyName = null;
+        public String lastMentionedCourseCode = null;
+        public String lastIntent = null;
+
+        public void reset() {
+            lastMentionedDay = -1;
+            lastMentionedFacultyName = null;
+            lastMentionedCourseCode = null;
+            lastIntent = null;
+        }
+    }
+
     private OfflineAssistantEngine() {}
 
     public static AssistantResponse processQuery(
@@ -33,76 +48,167 @@ public final class OfflineAssistantEngine {
             List<TimetableItem> allItems,
             List<Course> courses,
             List<Classroom> rooms,
-            List<User> faculty) {
+            List<User> faculty,
+            AssistantContext context) {
+
+        if (context == null) {
+            context = new AssistantContext();
+        }
 
         if (query == null || query.trim().isEmpty()) {
             return new AssistantResponse(
-                    "Hello! I am your SSO SmartSchedule Offline Assistant. Ask me about your timetable, room availability, or course schedules.",
+                    "Hello! I am your SSO SmartSchedule Offline Assistant. I can help you with your timetable, room availability, teacher schedules, and application features. What would you like to know?",
                     getStandardSuggestions());
         }
 
-        String q = query.toLowerCase(Locale.ROOT).trim();
+        String q = query.trim().toLowerCase(Locale.ROOT);
 
-        // 1. Next class / Today schedule query
-        if (q.contains("next class") || q.contains("today") || q.contains("my class")) {
+        // 1. Greetings
+        if (isGreeting(q)) {
+            context.lastIntent = "GREETING";
+            return new AssistantResponse(
+                    "Hello " + (currentUser != null ? currentUser.fullName : "") + "! How can I assist you with your schedule or classes today?",
+                    getStandardSuggestions());
+        }
+
+        // 2. General Conversation / Capabilities
+        if (q.contains("who are you") || q.contains("what can you do") || q.contains("help") || q.contains("about you")) {
+            context.lastIntent = "HELP";
+            return new AssistantResponse(
+                    "🤖 I am the SSO SmartSchedule Offline AI Assistant. Here is what I can help you with:\n\n"
+                            + "• 📅 **Timetables:** Ask for today's schedule, tomorrow's schedule, or any specific day (e.g. \"Show Wednesday timetable\").\n"
+                            + "• 🏫 **Classrooms:** Check room availability or find vacant rooms for any day.\n"
+                            + "• 📖 **Courses:** Look up course details, credit hours, and sessions.\n"
+                            + "• 👨‍🏫 **Faculty:** Find teacher schedules and assigned classes.\n"
+                            + "• 📊 **Stats:** View summary statistics of courses, rooms, and scheduled classes.",
+                    getStandardSuggestions());
+        }
+
+        if (q.contains("how are you") || q.contains("how do you do")) {
+            return new AssistantResponse(
+                    "I'm operating smoothly offline and ready to help you manage your academic schedule! How can I assist you?",
+                    getStandardSuggestions());
+        }
+
+        if (q.contains("thank") || q.contains("thanks") || q.contains("great") || q.contains("helpful")) {
+            return new AssistantResponse(
+                    "You're very welcome! Let me know if you need help with anything else.",
+                    getStandardSuggestions());
+        }
+
+        if (q.contains("bye") || q.contains("goodbye") || q.contains("see you")) {
+            return new AssistantResponse(
+                    "Goodbye! Have a great day ahead at CUSIT.",
+                    getStandardSuggestions());
+        }
+
+        // 3. Contextual Follow-up
+        if (q.contains("what about tomorrow") || q.contains("and tomorrow")) {
+            Calendar cal = Calendar.getInstance();
+            int dayOfWeek = cal.get(Calendar.DAY_OF_WEEK);
+            int tomorrowDay = dayOfWeek == Calendar.SATURDAY ? 1 : (dayOfWeek == Calendar.SUNDAY ? 1 : dayOfWeek);
+            if (tomorrowDay > 6) tomorrowDay = 1;
+            context.lastMentionedDay = tomorrowDay;
+            context.lastIntent = "TIMETABLE_DAY";
+            return handleDaySchedule(tomorrowDay, getDayName(tomorrowDay), currentUser, allItems);
+        }
+
+        if (q.contains("what classes does he teach") || q.contains("what classes does she teach") || q.contains("his classes") || q.contains("her classes")) {
+            if (context.lastMentionedFacultyName != null) {
+                for (User f : faculty) {
+                    if (f.fullName.equalsIgnoreCase(context.lastMentionedFacultyName)) {
+                        return handleFacultyLookup(f, allItems);
+                    }
+                }
+            }
+        }
+
+        // 4. Timetable / Today / Next class
+        if (q.contains("today") || q.contains("now") || q.contains("next class") || q.contains("my class") || q.contains("schedule today")) {
+            context.lastIntent = "TIMETABLE_TODAY";
             return handleTodaySchedule(currentUser, allItems);
         }
 
-        // 2. Specific Day query (Monday, Tuesday, etc.)
+        // 5. Tomorrow
+        if (q.contains("tomorrow")) {
+            Calendar cal = Calendar.getInstance();
+            int dayOfWeek = cal.get(Calendar.DAY_OF_WEEK);
+            int tomorrowDay = dayOfWeek == Calendar.SATURDAY ? 1 : (dayOfWeek == Calendar.SUNDAY ? 1 : dayOfWeek);
+            if (tomorrowDay > 6) tomorrowDay = 1;
+            context.lastMentionedDay = tomorrowDay;
+            context.lastIntent = "TIMETABLE_DAY";
+            return handleDaySchedule(tomorrowDay, getDayName(tomorrowDay), currentUser, allItems);
+        }
+
+        // 6. Specific Day query
         for (int day = 1; day <= 6; day++) {
             String dayName = getDayName(day).toLowerCase(Locale.ROOT);
             if (q.contains(dayName)) {
+                context.lastMentionedDay = day;
+                context.lastIntent = "TIMETABLE_DAY";
                 return handleDaySchedule(day, dayName, currentUser, allItems);
             }
         }
 
-        // 3. Room availability query (e.g. "free room", "available room", "lab 1")
-        if (q.contains("free room") || q.contains("available room") || q.contains("classroom") || q.contains("vacant")) {
+        // 7. Room availability query
+        if (q.contains("free room") || q.contains("available room") || q.contains("classroom") || q.contains("vacant") || q.contains("room")) {
+            context.lastIntent = "ROOM_AVAILABILITY";
             return handleRoomAvailability(q, rooms, allItems);
         }
 
-        // 4. Course lookup (e.g. "who teaches cs-301", "cs-301", "software engineering")
+        // 8. Course lookup
         for (Course c : courses) {
             if (q.contains(c.code.toLowerCase(Locale.ROOT)) || q.contains(c.title.toLowerCase(Locale.ROOT))) {
+                context.lastMentionedCourseCode = c.code;
+                context.lastIntent = "COURSE_LOOKUP";
                 return handleCourseLookup(c, allItems);
             }
         }
 
-        // 5. Faculty search (e.g. "where is dr imran", "faculty", "imran")
+        // 9. Faculty search
         for (User f : faculty) {
             String fName = f.fullName.toLowerCase(Locale.ROOT);
             String lastName = fName.contains(" ") ? fName.substring(fName.lastIndexOf(" ") + 1) : fName;
             if (q.contains(fName) || q.contains(lastName)) {
+                context.lastMentionedFacultyName = f.fullName;
+                context.lastIntent = "FACULTY_LOOKUP";
                 return handleFacultyLookup(f, allItems);
             }
         }
 
-        // 6. Stats & General info
-        if (q.contains("how many") || q.contains("total") || q.contains("stats")) {
+        // 10. Stats & General info
+        if (q.contains("how many") || q.contains("total") || q.contains("stats") || q.contains("summary")) {
+            context.lastIntent = "STATS";
             return new AssistantResponse(
-                    "📊 SmartSchedule Offline Statistics:\n"
+                    "📊 SmartSchedule Offline Statistics:\n\n"
                             + "• Total Courses: " + courses.size() + "\n"
                             + "• Total Classrooms: " + rooms.size() + "\n"
                             + "• Total Faculty Members: " + faculty.size() + "\n"
-                            + "• Scheduled Classes: " + allItems.size(),
+                            + "• Total Scheduled Classes: " + allItems.size(),
                     getStandardSuggestions());
         }
 
-        // 7. Fallback response
+        // 11. Fallback response
         return new AssistantResponse(
-                "I couldn't find a direct match for \"" + query + "\". You can ask questions like:\n"
+                "I want to make sure I understand correctly! You can ask me things like:\n\n"
                         + "• \"What is my schedule today?\"\n"
-                        + "• \"Which rooms are free on Monday?\"\n"
+                        + "• \"Show Wednesday timetable\"\n"
+                        + "• \"Which rooms are free?\"\n"
                         + "• \"Where is Dr. Imran teaching?\"\n"
                         + "• \"Who teaches CS-301?\"",
                 getStandardSuggestions());
     }
 
+    private static boolean isGreeting(String q) {
+        return q.equals("hi") || q.equals("hello") || q.equals("hey") || q.equals("good morning")
+                || q.equals("good afternoon") || q.equals("good evening") || q.equals("greetings")
+                || q.startsWith("hi ") || q.startsWith("hello ") || q.startsWith("hey ");
+    }
+
     private static AssistantResponse handleTodaySchedule(User currentUser, List<TimetableItem> allItems) {
         Calendar cal = Calendar.getInstance();
-        int dayOfWeek = cal.get(Calendar.DAY_OF_WEEK); // 1 = Sun, 2 = Mon ... 7 = Sat
-        int currentDay = dayOfWeek == Calendar.SUNDAY ? 1 : dayOfWeek - 1; // Map to 1=Mon..6=Sat
-
+        int dayOfWeek = cal.get(Calendar.DAY_OF_WEEK);
+        int currentDay = dayOfWeek == Calendar.SUNDAY ? 1 : dayOfWeek - 1;
         int nowMinutes = cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE);
 
         List<TimetableItem> userItems = filterItems(allItems, currentUser, currentDay);
@@ -120,7 +226,7 @@ public final class OfflineAssistantEngine {
             String timeStr = TimeFormat.minutes(item.startMinute) + " - " + TimeFormat.minutes(item.endMinute);
             sb.append("• ").append(timeStr).append("\n  ")
                     .append(item.courseCode).append(" (").append(item.section).append(")\n  ")
-                    .append("📍 ").append(item.classroomName).append("\n\n");
+                    .append("📍 ").append(item.classroomName).append(" | Faculty: ").append(item.facultyName).append("\n\n");
 
             if (nextItem == null && item.startMinute >= nowMinutes) {
                 nextItem = item;
@@ -155,7 +261,7 @@ public final class OfflineAssistantEngine {
     }
 
     private static AssistantResponse handleRoomAvailability(String query, List<Classroom> rooms, List<TimetableItem> allItems) {
-        int targetDay = 1; // Default Monday if unspecified
+        int targetDay = 1;
         for (int d = 1; d <= 6; d++) {
             if (query.contains(getDayName(d).toLowerCase(Locale.ROOT))) {
                 targetDay = d;
@@ -166,7 +272,6 @@ public final class OfflineAssistantEngine {
         Set<Long> occupiedRoomIds = new HashSet<>();
         for (TimetableItem item : allItems) {
             if (item.dayOfWeek == targetDay) {
-                // Approximate active occupied rooms for target day
                 for (Classroom r : rooms) {
                     if (r.name.equalsIgnoreCase(item.classroomName)) {
                         occupiedRoomIds.add(r.id);

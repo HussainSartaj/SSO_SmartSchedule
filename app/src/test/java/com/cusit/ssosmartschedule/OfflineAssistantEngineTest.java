@@ -38,7 +38,7 @@ public class OfflineAssistantEngineTest {
         faculty.add(user);
 
         OfflineAssistantEngine.AssistantResponse resp = OfflineAssistantEngine.processQuery(
-                "CS-301", user, new ArrayList<>(), courses, rooms, faculty);
+                "CS-301", user, new ArrayList<>(), courses, rooms, faculty, new OfflineAssistantEngine.AssistantContext());
 
         assertNotNull(resp);
         assertNotNull(resp.reply);
