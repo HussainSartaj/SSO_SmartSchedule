@@ -5,7 +5,7 @@ import android.content.SharedPreferences;
 
 import com.cusit.ssosmartschedule.data.entity.User;
 
-/** Persists the signed-in user so the app survives restarts. Stores no secrets. */
+/** Manages active session with in-memory process persistence so app requires login on fresh start. */
 public class SessionManager {
 
     private static final String PREFS = "session";
@@ -14,6 +14,8 @@ public class SessionManager {
     private static final String KEY_EMAIL = "email";
     private static final String KEY_ROLE = "role";
 
+    private static boolean isSessionActiveInMemory = false;
+
     private final SharedPreferences prefs;
 
     public SessionManager(Context context) {
@@ -21,6 +23,7 @@ public class SessionManager {
     }
 
     public void save(User user) {
+        isSessionActiveInMemory = true;
         prefs.edit()
                 .putLong(KEY_ID, user.id)
                 .putString(KEY_NAME, user.fullName)
@@ -30,7 +33,7 @@ public class SessionManager {
     }
 
     public boolean isLoggedIn() {
-        return prefs.getLong(KEY_ID, -1) > 0;
+        return isSessionActiveInMemory && prefs.getLong(KEY_ID, -1) > 0;
     }
 
     public long getUserId() {
@@ -54,6 +57,7 @@ public class SessionManager {
     }
 
     public void clear() {
+        isSessionActiveInMemory = false;
         prefs.edit().clear().apply();
     }
 }
