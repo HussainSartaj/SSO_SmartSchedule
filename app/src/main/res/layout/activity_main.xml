@@ -11,14 +11,14 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/background"
+        android:background="?attr/android:windowBackground"
         android:orientation="vertical">
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="@color/cusit_navy"
+            android:background="?attr/colorPrimary"
             app:navigationContentDescription="@string/cd_menu"
             app:navigationIcon="@drawable/ic_menu"
             app:title="@string/app_name"
@@ -27,11 +27,11 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/cusit_navy"
+            android:background="?attr/colorPrimary"
             android:orientation="vertical"
-            android:paddingStart="22dp"
-            android:paddingEnd="22dp"
-            android:paddingBottom="20dp">
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="24dp">
 
             <TextView
                 android:id="@+id/textRole"
@@ -46,9 +46,9 @@
                 android:id="@+id/textWelcome"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
+                android:layout_marginTop="6dp"
                 android:textColor="@color/white"
-                android:textSize="25sp"
+                android:textSize="24sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -56,27 +56,28 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="@string/dashboard_tagline"
-                android:textColor="#DCE8E5"
+                android:textColor="#E2E8F0"
                 android:textSize="13sp" />
         </LinearLayout>
 
         <ScrollView
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="1">
+            android:layout_weight="1"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:padding="20dp">
 
                 <TextView
                     android:id="@+id/textSectionTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/text_primary"
-                    android:textSize="20sp"
+                    android:textColor="?attr/colorOnBackground"
+                    android:textSize="18sp"
                     android:textStyle="bold" />
 
                 <!-- STATS CARDS -->
@@ -91,11 +92,12 @@
                         android:layout_width="0dp"
                         android:layout_height="112dp"
                         android:layout_columnWeight="1"
-                        android:layout_margin="5dp"
+                        android:layout_margin="6dp"
                         android:clickable="true"
                         android:focusable="true"
-                        app:cardCornerRadius="14dp"
-                        app:cardElevation="2dp">
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="2dp"
+                        app:cardBackgroundColor="?attr/colorSurface">
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -109,16 +111,16 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/stat_faculty"
-                                android:textColor="@color/text_secondary"
-                                android:textSize="13sp" />
+                                android:textColor="@color/colorTextSecondary"
+                                android:textSize="12sp" />
 
                             <TextView
                                 android:id="@+id/countFaculty"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="0"
-                                android:textColor="@color/cusit_navy"
-                                android:textSize="28sp"
+                                android:textColor="?attr/colorPrimary"
+                                android:textSize="26sp"
                                 android:textStyle="bold"
                                 tools:ignore="HardcodedText" />
                         </LinearLayout>
@@ -129,11 +131,12 @@
                         android:layout_width="0dp"
                         android:layout_height="112dp"
                         android:layout_columnWeight="1"
-                        android:layout_margin="5dp"
+                        android:layout_margin="6dp"
                         android:clickable="true"
                         android:focusable="true"
-                        app:cardCornerRadius="14dp"
-                        app:cardElevation="2dp">
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="2dp"
+                        app:cardBackgroundColor="?attr/colorSurface">
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -147,16 +150,16 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/stat_courses"
-                                android:textColor="@color/text_secondary"
-                                android:textSize="13sp" />
+                                android:textColor="@color/colorTextSecondary"
+                                android:textSize="12sp" />
 
                             <TextView
                                 android:id="@+id/countCourses"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="0"
-                                android:textColor="@color/cusit_navy"
-                                android:textSize="28sp"
+                                android:textColor="?attr/colorPrimary"
+                                android:textSize="26sp"
                                 android:textStyle="bold"
                                 tools:ignore="HardcodedText" />
                         </LinearLayout>
@@ -167,11 +170,12 @@
                         android:layout_width="0dp"
                         android:layout_height="112dp"
                         android:layout_columnWeight="1"
-                        android:layout_margin="5dp"
+                        android:layout_margin="6dp"
                         android:clickable="true"
                         android:focusable="true"
-                        app:cardCornerRadius="14dp"
-                        app:cardElevation="2dp">
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="2dp"
+                        app:cardBackgroundColor="?attr/colorSurface">
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -185,16 +189,16 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/stat_classrooms"
-                                android:textColor="@color/text_secondary"
-                                android:textSize="13sp" />
+                                android:textColor="@color/colorTextSecondary"
+                                android:textSize="12sp" />
 
                             <TextView
                                 android:id="@+id/countClassrooms"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="0"
-                                android:textColor="@color/cusit_navy"
-                                android:textSize="28sp"
+                                android:textColor="?attr/colorPrimary"
+                                android:textSize="26sp"
                                 android:textStyle="bold"
                                 tools:ignore="HardcodedText" />
                         </LinearLayout>
@@ -205,11 +209,12 @@
                         android:layout_width="0dp"
                         android:layout_height="112dp"
                         android:layout_columnWeight="1"
-                        android:layout_margin="5dp"
+                        android:layout_margin="6dp"
                         android:clickable="true"
                         android:focusable="true"
-                        app:cardCornerRadius="14dp"
-                        app:cardElevation="2dp">
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="2dp"
+                        app:cardBackgroundColor="?attr/colorSurface">
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -223,16 +228,16 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/stat_classes"
-                                android:textColor="@color/text_secondary"
-                                android:textSize="13sp" />
+                                android:textColor="@color/colorTextSecondary"
+                                android:textSize="12sp" />
 
                             <TextView
                                 android:id="@+id/countClasses"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="0"
-                                android:textColor="@color/cusit_navy"
-                                android:textSize="28sp"
+                                android:textColor="?attr/colorPrimary"
+                                android:textSize="26sp"
                                 android:textStyle="bold"
                                 tools:ignore="HardcodedText" />
                         </LinearLayout>
@@ -246,15 +251,16 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    app:cardCornerRadius="14dp"
-                    app:cardElevation="1dp">
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="1dp"
+                    app:cardBackgroundColor="?attr/colorSurface">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
-                        android:padding="14dp">
+                        android:padding="16dp">
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -266,7 +272,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Central Multi-Device Sync"
-                                android:textColor="@color/cusit_navy"
+                                android:textColor="?attr/colorOnSurface"
                                 android:textSize="14sp"
                                 android:textStyle="bold" />
 
@@ -276,7 +282,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
                                 android:text="Status: Local Room storage synced"
-                                android:textColor="@color/text_secondary"
+                                android:textColor="@color/colorTextSecondary"
                                 android:textSize="12sp" />
                         </LinearLayout>
 
@@ -293,38 +299,41 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
+                    android:layout_marginTop="22dp"
                     android:text="@string/section_modules"
-                    android:textColor="@color/text_primary"
-                    android:textSize="20sp"
+                    android:textColor="?attr/colorOnBackground"
+                    android:textSize="18sp"
                     android:textStyle="bold" />
 
                 <!-- FEATURE BUTTONS -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/buttonTimetable"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_height="54dp"
+                    android:layout_marginTop="10dp"
                     android:text="@string/action_view_timetable"
-                    android:textAllCaps="false" />
+                    android:textAllCaps="false"
+                    app:cornerRadius="12dp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/buttonChangeRequests"
                     style="@style/Widget.Material3.Button.TonalButton"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_height="54dp"
+                    android:layout_marginTop="10dp"
                     android:text="Timetable Change Requests"
-                    android:textAllCaps="false" />
+                    android:textAllCaps="false"
+                    app:cornerRadius="12dp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/buttonAssistant"
                     style="@style/Widget.Material3.Button.TonalButton"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_height="54dp"
+                    android:layout_marginTop="10dp"
                     android:text="Smart Offline Assistant"
-                    android:textAllCaps="false" />
+                    android:textAllCaps="false"
+                    app:cornerRadius="12dp" />
 
                 <!-- ADMIN ONLY BUTTONS -->
                 <LinearLayout
@@ -336,58 +345,64 @@
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/buttonAutoGenerator"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
+                        android:layout_height="54dp"
+                        android:layout_marginTop="10dp"
                         android:text="Auto Timetable Generator"
                         android:textAllCaps="false"
-                        app:backgroundTint="@color/cusit_blue" />
+                        app:cornerRadius="12dp"
+                        app:backgroundTint="?attr/colorSecondary" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/buttonManageFaculty"
                         style="@style/Widget.Material3.Button.OutlinedButton"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
+                        android:layout_height="54dp"
+                        android:layout_marginTop="10dp"
                         android:text="Manage Faculty Members"
-                        android:textAllCaps="false" />
+                        android:textAllCaps="false"
+                        app:cornerRadius="12dp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/buttonManageApprovals"
                         style="@style/Widget.Material3.Button.OutlinedButton"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
+                        android:layout_height="54dp"
+                        android:layout_marginTop="10dp"
                         android:text="Pending Faculty Approvals"
-                        android:textAllCaps="false" />
+                        android:textAllCaps="false"
+                        app:cornerRadius="12dp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/buttonManageCourses"
                         style="@style/Widget.Material3.Button.OutlinedButton"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
+                        android:layout_height="54dp"
+                        android:layout_marginTop="10dp"
                         android:text="Manage Courses"
-                        android:textAllCaps="false" />
+                        android:textAllCaps="false"
+                        app:cornerRadius="12dp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/buttonManageClassrooms"
                         style="@style/Widget.Material3.Button.OutlinedButton"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
+                        android:layout_height="54dp"
+                        android:layout_marginTop="10dp"
                         android:text="Manage Classrooms"
-                        android:textAllCaps="false" />
+                        android:textAllCaps="false"
+                        app:cornerRadius="12dp" />
                 </LinearLayout>
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/buttonLogout"
                     style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
+                    android:layout_height="54dp"
+                    android:layout_marginTop="20dp"
                     android:text="@string/action_logout"
                     android:textAllCaps="false"
                     android:textColor="@color/error"
+                    app:cornerRadius="12dp"
                     app:strokeColor="@color/error" />
             </LinearLayout>
         </ScrollView>
@@ -400,8 +415,8 @@
         android:layout_gravity="start"
         android:fitsSystemWindows="true"
         app:headerLayout="@layout/drawer_header"
-        app:itemIconTint="@color/cusit_blue"
-        app:itemTextColor="@color/text_primary"
+        app:itemIconTint="?attr/colorPrimary"
+        app:itemTextColor="?attr/colorOnSurface"
         app:menu="@menu/drawer_menu" />
 
 </androidx.drawerlayout.widget.DrawerLayout>

@@ -1,12 +1,25 @@
 <resources>
-    <color name="cusit_navy">#586E7E</color>
-    <color name="cusit_blue">#79A49E</color>
-    <color name="background">#0F172A</color>
-    <color name="white">#FFFFFF</color>
-    <color name="text_primary">#F1F5F9</color>
-    <color name="text_secondary">#94A3B8</color>
-    <color name="accent_gold">#FBBF24</color>
-    <color name="surface">#1E293B</color>
-    <color name="sidebar_background">#0F172A</color>
+    <!-- Professional Dark Theme Palette -->
+    <color name="colorPrimary">#38BDF8</color>
+    <color name="colorPrimaryDark">#0F172A</color>
+    <color name="colorSecondary">#2DD4BF</color>
+    <color name="colorBackground">#101820</color>
+    <color name="colorSurface">#1B2836</color>
+    <color name="colorOnPrimary">#0F172A</color>
+    <color name="colorOnSecondary">#0F172A</color>
+    <color name="colorOnBackground">#F1F5F9</color>
+    <color name="colorOnSurface">#F8FAFC</color>
+    <color name="colorTextSecondary">#B0BECF</color>
+    <color name="colorInputBorder">#25364A</color>
     <color name="error">#F87171</color>
+    <color name="success">#4ADE80</color>
+    <color name="warning">#FBBF24</color>
+    <color name="accent_gold">#FBBF24</color>
+    <color name="white">#FFFFFF</color>
+    <color name="cusit_navy">#38BDF8</color>
+    <color name="cusit_blue">#2DD4BF</color>
+    <color name="background">#101820</color>
+    <color name="surface">#1B2836</color>
+    <color name="text_primary">#F1F5F9</color>
+    <color name="text_secondary">#B0BECF</color>
 </resources>

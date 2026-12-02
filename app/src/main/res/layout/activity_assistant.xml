@@ -4,14 +4,14 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
+    android:background="?attr/android:windowBackground"
     android:orientation="vertical">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="@color/cusit_navy"
+        android:background="?attr/colorPrimary"
         app:navigationIcon="@drawable/ic_arrow_back"
         app:title="SmartSchedule Offline Assistant"
         app:titleTextColor="@color/white" />
@@ -22,13 +22,14 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:clipToPadding="false"
-        android:padding="12dp" />
+        android:padding="16dp" />
 
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingStart="8dp"
-        android:paddingEnd="8dp"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="8dp"
         android:scrollbars="none">
 
         <com.google.android.material.chip.ChipGroup
@@ -41,10 +42,11 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/white"
+        android:background="?attr/colorSurface"
         android:elevation="8dp"
+        android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="8dp">
+        android:padding="12dp">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/editQuery"
@@ -52,9 +54,11 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:background="@null"
-            android:hint="Ask assistant (e.g. schedule today)..."
+            android:hint="Ask assistant..."
             android:inputType="text"
-            android:padding="12dp" />
+            android:padding="12dp"
+            android:textColor="?attr/colorOnSurface"
+            android:textColorHint="@color/colorTextSecondary" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/buttonSend"

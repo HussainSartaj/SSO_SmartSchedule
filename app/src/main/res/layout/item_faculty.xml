@@ -4,9 +4,10 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="8dp"
-    app:cardCornerRadius="12dp"
-    app:cardElevation="2dp">
+    android:layout_marginBottom="10dp"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="2dp"
+    app:cardBackgroundColor="?attr/colorSurface">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -25,17 +26,17 @@
                 android:id="@+id/textFacultyName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/cusit_navy"
-                android:textSize="17sp"
+                android:textColor="?attr/colorOnSurface"
+                android:textSize="16sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/textFacultyEmail"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:textColor="@color/text_secondary"
-                android:textSize="14sp" />
+                android:layout_marginTop="3dp"
+                android:textColor="@color/colorTextSecondary"
+                android:textSize="13sp" />
         </LinearLayout>
 
         <ImageButton
@@ -45,7 +46,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Edit"
             android:src="@android:drawable/ic_menu_edit"
-            app:tint="@color/cusit_blue" />
+            app:tint="?attr/colorSecondary" />
 
         <ImageButton
             android:id="@+id/buttonDelete"

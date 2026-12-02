@@ -1,12 +1,25 @@
 <resources>
-    <color name="cusit_navy">#193034</color>
-    <color name="cusit_blue">#245B58</color>
-    <color name="background">#F8F6EE</color>
-    <color name="white">#FFFFFF</color>
-    <color name="text_primary">#263238</color>
-    <color name="text_secondary">#71817E</color>
+    <!-- Primary Navy & Teal Palette -->
+    <color name="colorPrimary">#142B4A</color>
+    <color name="colorPrimaryDark">#0F2138</color>
+    <color name="colorSecondary">#16A6A1</color>
+    <color name="colorBackground">#F5F7FA</color>
+    <color name="colorSurface">#FFFFFF</color>
+    <color name="colorOnPrimary">#FFFFFF</color>
+    <color name="colorOnSecondary">#FFFFFF</color>
+    <color name="colorOnBackground">#172B4D</color>
+    <color name="colorOnSurface">#172B4D</color>
+    <color name="colorTextSecondary">#64748B</color>
+    <color name="colorInputBorder">#E2E8F0</color>
+    <color name="error">#DC2626</color>
+    <color name="success">#16A34A</color>
+    <color name="warning">#D97706</color>
     <color name="accent_gold">#D9A66F</color>
+    <color name="white">#FFFFFF</color>
+    <color name="cusit_navy">#142B4A</color>
+    <color name="cusit_blue">#16A6A1</color>
+    <color name="background">#F5F7FA</color>
     <color name="surface">#FFFFFF</color>
-    <color name="sidebar_background">#193034</color>
-    <color name="error">#B42318</color>
+    <color name="text_primary">#172B4D</color>
+    <color name="text_secondary">#64748B</color>
 </resources>
