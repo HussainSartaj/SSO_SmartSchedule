@@ -1,0 +1,12 @@
+<resources>
+    <color name="cusit_navy">#586E7E</color>
+    <color name="cusit_blue">#79A49E</color>
+    <color name="background">#0F172A</color>
+    <color name="white">#FFFFFF</color>
+    <color name="text_primary">#F1F5F9</color>
+    <color name="text_secondary">#94A3B8</color>
+    <color name="accent_gold">#FBBF24</color>
+    <color name="surface">#1E293B</color>
+    <color name="sidebar_background">#0F172A</color>
+    <color name="error">#F87171</color>
+</resources>

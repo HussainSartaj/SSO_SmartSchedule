@@ -26,6 +26,14 @@ public class ManageFacultyActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        com.cusit.ssosmartschedule.core.SessionManager session = new com.cusit.ssosmartschedule.core.SessionManager(this);
+        if (!session.isLoggedIn() || !session.isAdmin()) {
+            Toast.makeText(this, "Access denied: Administrator privileges required.", Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
+
         setContentView(R.layout.activity_manage_faculty);
 
         repository = new ScheduleRepository(this);

@@ -25,26 +25,26 @@
             android:title="Notifications" />
     </group>
 
-    <item android:title="Administration">
-        <menu>
-            <item
-                android:id="@+id/nav_manage_faculty"
-                android:icon="@android:drawable/ic_menu_crop"
-                android:title="Manage Faculty" />
-            <item
-                android:id="@+id/nav_manage_courses"
-                android:icon="@android:drawable/ic_menu_sort_by_size"
-                android:title="Manage Courses" />
-            <item
-                android:id="@+id/nav_manage_classrooms"
-                android:icon="@android:drawable/ic_menu_compass"
-                android:title="Manage Classrooms" />
-            <item
-                android:id="@+id/nav_auto_generator"
-                android:icon="@android:drawable/ic_menu_manage"
-                android:title="Auto Generator" />
-        </menu>
-    </item>
+    <group
+        android:id="@+id/group_admin"
+        android:checkableBehavior="none">
+        <item
+            android:id="@+id/nav_manage_faculty"
+            android:icon="@android:drawable/ic_menu_crop"
+            android:title="Manage Faculty" />
+        <item
+            android:id="@+id/nav_manage_courses"
+            android:icon="@android:drawable/ic_menu_sort_by_size"
+            android:title="Manage Courses" />
+        <item
+            android:id="@+id/nav_manage_classrooms"
+            android:icon="@android:drawable/ic_menu_compass"
+            android:title="Manage Classrooms" />
+        <item
+            android:id="@+id/nav_auto_generator"
+            android:icon="@android:drawable/ic_menu_manage"
+            android:title="Auto Generator" />
+    </group>
 
     <item android:title="Account">
         <menu>
@@ -52,6 +52,10 @@
                 android:id="@+id/nav_profile"
                 android:icon="@android:drawable/ic_menu_edit"
                 android:title="@string/nav_profile" />
+            <item
+                android:id="@+id/nav_theme"
+                android:icon="@android:drawable/ic_menu_preferences"
+                android:title="Appearance (Theme)" />
             <item
                 android:id="@+id/nav_logout"
                 android:icon="@android:drawable/ic_lock_power_off"

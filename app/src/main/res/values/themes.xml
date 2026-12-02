@@ -12,7 +12,6 @@
 
         <item name="android:statusBarColor">@color/cusit_navy</item>
         <item name="android:navigationBarColor">@color/background</item>
-        <item name="android:windowLightNavigationBar">true</item>
         <item name="android:windowBackground">@color/background</item>
 
     </style>

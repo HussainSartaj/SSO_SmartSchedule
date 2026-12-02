@@ -71,6 +71,16 @@ public class RegisterActivity extends AppCompatActivity {
             Toast.makeText(this, "Enter a valid email address", Toast.LENGTH_SHORT).show();
             return;
         }
+        if (password.length() < 6) {
+            Toast.makeText(this, "Password must be at least 6 characters long", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        boolean hasLetter = password.matches(".*[a-zA-Z].*");
+        boolean hasDigit = password.matches(".*\\d.*");
+        if (!hasLetter || !hasDigit) {
+            Toast.makeText(this, "Password must contain both letters and numbers", Toast.LENGTH_SHORT).show();
+            return;
+        }
 
         buttonRegister.setEnabled(false);
         repository.registerUser(name, email, password, role, result -> {

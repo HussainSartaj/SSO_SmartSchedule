@@ -115,11 +115,7 @@ public class MainActivity extends AppCompatActivity {
             findViewById(R.id.cardClasses).setOnClickListener(v -> openTimetable());
 
             // Hide Admin group in navigation drawer for faculty users
-            Menu menu = navigationView.getMenu();
-            MenuItem adminItem = menu.findItem(R.id.nav_manage_faculty);
-            if (adminItem != null) {
-                menu.setGroupVisible(R.id.nav_manage_faculty, false);
-            }
+            navigationView.getMenu().setGroupVisible(R.id.group_admin, false);
         }
     }
 
@@ -176,11 +172,29 @@ public class MainActivity extends AppCompatActivity {
                 openAutoGenerator();
             } else if (id == R.id.nav_profile) {
                 showProfile();
+            } else if (id == R.id.nav_theme) {
+                showThemeDialog();
             } else if (id == R.id.nav_logout) {
                 confirmLogout();
             }
             return true;
         });
+    }
+
+    private void showThemeDialog() {
+        String[] options = {"Light Mode", "Dark Mode", "System Default"};
+        new MaterialAlertDialogBuilder(this)
+                .setTitle("Select App Theme")
+                .setItems(options, (dialog, which) -> {
+                    if (which == 0) {
+                        androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO);
+                    } else if (which == 1) {
+                        androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES);
+                    } else {
+                        androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
+                    }
+                })
+                .show();
     }
 
     private void openTimetable() {

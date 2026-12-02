@@ -1,0 +1,18 @@
+<resources>
+    <style name="Theme.SSOSmartSchedule" parent="Theme.Material3.DayNight.NoActionBar">
+
+        <item name="colorPrimary">@color/cusit_navy</item>
+        <item name="colorOnPrimary">@color/white</item>
+
+        <item name="colorSecondary">@color/cusit_blue</item>
+        <item name="colorOnSecondary">@color/white</item>
+
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+
+        <item name="android:statusBarColor">@color/cusit_navy</item>
+        <item name="android:navigationBarColor">@color/background</item>
+        <item name="android:windowBackground">@color/background</item>
+
+    </style>
+</resources>
